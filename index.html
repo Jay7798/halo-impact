@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halo Impact: Crimson Siege 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #loading-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; color: #00ffcc;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .spinner {
+            width: 50px; height: 50px; border: 5px solid #222; border-top: 5px solid #00ffcc;
+            border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div id="loading-text">INITIALIZING NEURAL LINK...</div>
+    </div>
+
+    <div id="start-screen" class="hidden">
+        <div class="start-content">
+            <h1 class="glitch-title" data-text="HALO IMPACT">HALO IMPACT</h1>
+            <h2 class="subtitle">CRIMSON SIEGE</h2>
+            <div class="start-actions">
+                <button id="btn-start" class="cyber-btn-large">
+                    <span class="btn-text">INITIALIZE MISSION</span>
+                    <span class="btn-glitch"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <!-- Three.js will inject its canvas here -->
+        <div id="ui-layer">
+            <div id="hud-top">
+                <div id="time-display">04:00</div>
+                <div id="hp-container">
+                    <div id="hp-bar"></div>
+                    <div id="hp-text">HP: 100/100</div>
+                </div>
+                <div id="xp-container">
+                    <div id="xp-bar"></div>
+                    <div id="level-indicator">等级 1</div>
+                </div>
+                <div id="score">得分: 0</div>
+            </div>
+
+            <div id="attack-mode-indicator">
+                <span id="mode-icon">🔫</span>
+                <span id="mode-text">远程模式</span>
+            </div>
+
+            <div id="debug-info"></div>
+
+            <div id="upgrade-menu" class="hidden">
+                <h2>系统升级就绪</h2>
+                <div id="cards-container"></div>
+            </div>
+
+            <div id="pause-menu" class="hidden">
+                <div class="pause-card">
+                    <div class="pause-header">
+                        <h1>SYSTEM PAUSED</h1>
+                        <div class="scan-line"></div>
+                    </div>
+                    <div class="pause-buttons">
+                        <button id="btn-resume" class="cyber-btn">RESUME MISSION</button>
+                        <button id="btn-restart" class="cyber-btn btn-danger">REBOOT SYSTEM</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="hidden">
+                <h1>任务失败</h1>
+                <p>按 空格键 重启系统</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Maps for Three.js Modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./node_modules/three/build/three.module.js",
+                "three/addons/": "./node_modules/three/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- Load the main game script as a module -->
+    <script type="module" src="src/game.js"></script>
+    <script>
+        // Prevent file drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    </script>
+</body>
+</html>
